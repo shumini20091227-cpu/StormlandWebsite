@@ -1,26 +1,116 @@
 @import "tailwindcss";
 
 :root {
+  --stormland-red: #d7263d;
+  --ink: #2d2d2d;
+  --paper: #f5f5f5;
+  --surface: #ffffff;
+  --foreground: #2d2d2d;
+  --muted: #737373;
+  --border: #e5e5e5;
+  --accent: #d7263d;
+  --accent-dark: #b01f32;
+  --accent-light: #ef4559;
+  --accent-soft: #fdecee;
   --background: #ffffff;
-  --foreground: #171717;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-stormland-red: var(--stormland-red);
+  --font-sans: var(--font-noto-sans);
+  --font-serif: var(--font-noto-serif);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-noto-sans), "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 18%, white);
+  color: var(--ink);
+}
+
+.font-serif {
+  font-family: var(--font-noto-serif), "Songti SC", "SimSun", serif;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.prose-article p {
+  margin-bottom: 1.25rem;
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  color: var(--ink);
+}
+
+.prose-article p.article-lead::first-letter {
+  float: left;
+  margin-right: 0.5rem;
+  font-family: var(--font-noto-serif), serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.article-figure {
+  margin: 2rem 0;
+  display: flex;
+  justify-content: center;
+}
+
+.article-figure-image {
+  width: 100%;
+  max-width: 42rem;
+  height: auto;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: white;
+}
+
+.island-archipelago {
+  --island-base: var(--accent);
+  --island-stroke: var(--accent-dark);
+  --island-hover: var(--accent-dark);
+  --island-hover-stroke: #8f1828;
+}
+
+.island-link {
+  color: white;
+}
+
+.island-blob__land,
+.island-blob__satellite {
+  fill: var(--island-base);
+  stroke: var(--island-stroke);
+}
+
+.island-blob--interactive .island-blob__land {
+  transition:
+    fill 0.3s ease,
+    stroke 0.3s ease,
+    filter 0.3s ease;
+}
+
+.island-link:hover .island-blob--interactive .island-blob__land,
+.island-link:focus-visible .island-blob--interactive .island-blob__land {
+  fill: var(--island-hover);
+  stroke: var(--island-hover-stroke);
+  filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.12));
+}
+
+.island-mobile-card {
+  background: var(--island-base);
+  border-color: var(--island-stroke);
 }

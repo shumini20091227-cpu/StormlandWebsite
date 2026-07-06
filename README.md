@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Stormlands 科普网站
 
-## Getting Started
+参考 [Scientific American](https://www.scientificamerican.com) 的杂志式布局，以**火柴人插画**为视觉风格的科普写作组织网站。
 
-First, run the development server:
+## 本地运行
 
 ```bash
+cd website
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+浏览器打开 [http://localhost:3000](http://localhost:3000)。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 结构
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **首页** — 精选封面故事、最新文章网格、侧边栏、栏目导航
+- **全部文章** — `/articles`
+- **文章详情** — `/articles/[slug]`
+- **栏目** — `/topics/物理` 等七个主题
+- **关于我们** — `/about`
 
-## Learn More
+## 内容
 
-To learn more about Next.js, take a look at the following resources:
+示例文章基于工作区内的科普 docx 主题（飓风、绿眼睛逻辑、墨菲定律等）。正文与插画可在 `src/data/articles.ts` 中编辑，或后续接入 CMS。
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 技术栈
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js 16 · TypeScript · Tailwind CSS 4 · Noto 中文字体
