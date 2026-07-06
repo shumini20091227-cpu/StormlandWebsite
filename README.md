@@ -5,7 +5,6 @@
 ## 本地运行
 
 ```bash
-cd website
 npm install
 npm run dev
 ```
@@ -14,11 +13,12 @@ npm run dev
 
 ## 结构
 
-- **首页** — 精选封面故事、最新文章网格、侧边栏、栏目导航
+- **首页** — 群岛地图、订阅通讯
 - **全部文章** — `/articles`
 - **文章详情** — `/articles/[slug]`
-- **栏目** — `/topics/物理` 等七个主题
+- **栏目** — `/sections/[section]`
 - **关于我们** — `/about`
+- **成就 / 分院** — `/achievements`、`/ceremony`
 
 ## 内容
 
@@ -27,3 +27,7 @@ npm run dev
 ## 技术栈
 
 Next.js 16 · TypeScript · Tailwind CSS 4 · Noto 中文字体
+
+## 环境变量
+
+复制 `.env.example` 为 `.env.local`，配置 `SESSION_SECRET` 和 Gmail SMTP（订阅邮件）。
